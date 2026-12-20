@@ -7,6 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#e6007e">
 <title>¡Brinca, brinca! por Santa Ana Tlacotenco</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-180.png">
+<meta name="apple-mobile-web-app-title" content="Brinca Tlacotenco">
 <style>
 html,body{margin:0;padding:0;height:100%;background:#e6007e;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 canvas{display:block;touch-action:none;position:fixed;left:0;top:0}
@@ -2495,6 +2499,12 @@ function drawPonche(){
 window.__posada={goName,confirmName,playAsGuest,loadRec,recTable,levelComplete,afterPonche,nameIn,onButton,G,get P(){return P;},get LV(){return LV;},get SURF(){return SURF;},get UNDER(){return UNDER;},get FIRE(){return FIRE;},addHard,mkEnemy,recordLevel,askSaveName,skipSaveName,onTap,clearArea,regenTick,dropToUnder,grave,step(n){for(let i=0;i<n;i++)update(STEP);},render(){render();},goUnder,popUp,launchSpring,inp,startGame,loadLevel,startPonche,setState,keys,hurt,tileAt,getFruit,breakPinata,die,initAudio,get vozOK(){return typeof VOZ!=='undefined'?Object.keys(VOZ).length:0;}};
 requestAnimationFrame(frame);
 })();
+</script>
+<script>
+// Guarda el juego en el dispositivo para jugar sin internet (solo cuando se abre desde la web)
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
 </script>
 </body>
 </html>
